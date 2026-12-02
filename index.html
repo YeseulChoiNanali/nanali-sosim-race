@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:var(--pine);background-image:radial-gradient(circle at 20% 10%,#ffffff10 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#ffffff0c 0 2px,transparent 3px);background-size:90px 90px,130px 130px;color:var(--cream);font:16px/1.5 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+body{background:var(--pine);background-image:radial-gradient(circle at 20% 10%,#ffffff10 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#ffffff0c 0 2px,transparent 3px);background-size:90px 90px,130px 130px;color:var(--cream);font:16px/1.5 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Roboto,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;font-weight:700;background:var(--cream2);color:var(--ink);transition:transform .08s,background .15s}
 button:hover{background:#fff}
 button:active{transform:translateY(2px)}
@@ -28,7 +28,7 @@ button.ghost{background:transparent;color:inherit;border:2px solid currentColor}
 button.danger{background:var(--berry);color:#fff}
 button:disabled{opacity:.45;cursor:not-allowed}
 input,select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid #d8c7ab;background:#fff;color:var(--ink)}
-.disp{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em}
+.disp{font-family:Jua,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;letter-spacing:-.01em}
 .wrap{padding:20px max(3vw,16px) 28px;max-width:1400px;margin:0 auto}
 header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 header.top .brand{font-size:15px;color:var(--mint);font-weight:700}
@@ -101,6 +101,15 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--tang);wi
 #ovCount{background:transparent;backdrop-filter:none}
 #ovCount .num{font-family:Jua;font-size:clamp(120px,22vw,300px);color:#fff;text-shadow:0 8px 0 var(--tang2),0 0 40px #0008}
 .mcbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;width:min(100%,calc((100vh - 96px)*16/9))}
+@supports(height:100dvh){.stage,.mcbar{width:min(100%,calc((100dvh - 96px)*16/9))}}
+.stage{-webkit-user-select:none;user-select:none}
+.rotate-hint{display:none;background:var(--gold);color:var(--ink);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+.touchpad{display:none;position:absolute;right:2.5%;bottom:5%;gap:10px}
+.touchpad button{width:clamp(64px,11vw,110px);height:clamp(64px,11vw,110px);border-radius:50%;background:#fff7eacc;font-size:clamp(14px,2vw,20px);touch-action:none}
+.touchpad button.jump{background:#ff6a2bdd;color:#fff}
+@media(hover:none){.touchpad{display:flex}.kbdhint{display:none}}
+@media(orientation:portrait) and (max-width:700px){.rotate-hint{display:block}}
+@media(max-height:500px){#play{padding:6px 10px;gap:6px}.stage,.mcbar{width:min(100%,calc((100dvh - 60px)*16/9))}.mcbar button{padding:6px 10px;font-size:13px}.mcbar .lbl{display:none}}
 .mcbar .lbl{font-size:13px;color:var(--mint);margin-right:auto}
 .mcbar button{padding:8px 14px;font-size:15px}
 /* rank */
@@ -188,7 +197,7 @@ tr:last-child td{border-bottom:0}
      <button id="btnCalib" type="button">주변 소음 맞추기 (2초)</button>
     </div>
     <p class="hint" id="calibMsg">시끄러운 행사장이면 꼭 눌러 주세요. 조용히 있는 동안 소음을 재서 걷기 기준을 그 위로 올려요.</p>
-    <p class="hint">마이크 없이 시험할 땐 키보드로: <span class="kbd">→</span> 누르고 있기 = 작은 소리(걷기), <span class="kbd">Space</span> = 큰 소리(점프)</p>
+    <p class="hint kbdhint">마이크 없이 시험할 땐 키보드로: <span class="kbd">→</span> 누르고 있기 = 작은 소리(걷기), <span class="kbd">Space</span> = 큰 소리(점프)</p>
    </div>
   </div>
 
@@ -204,6 +213,7 @@ tr:last-child td{border-bottom:0}
 
 <!-- ───────── 플레이 화면 ───────── -->
 <section id="play" hidden>
+ <div class="rotate-hint">폰은 가로로 돌리면 더 크게 보여요 ↻</div>
  <div class="stage" id="stage">
   <canvas id="cv"></canvas>
   <div class="hud">
@@ -214,6 +224,8 @@ tr:last-child td{border-bottom:0}
    <div class="vm"><i id="vmFill"></i><em id="vmWalk"></em><em id="vmJump"></em></div>
    <div class="vmlab"><span id="vlWalk">걷기</span><span id="vlJump">점프</span></div>
   </div>
+
+  <div class="touchpad" id="touchpad" hidden><button type="button" data-k="ArrowRight">걷기</button><button type="button" class="jump" data-k=" ">점프</button></div>
 
   <div class="ov" id="ovReady" hidden>
    <div class="card">
@@ -260,6 +272,7 @@ tr:last-child td{border-bottom:0}
 
  <div class="mcbar">
   <span class="lbl" id="mcLabel">사회자용</span>
+  <button id="btnFull" type="button">전체 화면</button>
   <button id="btnPause" type="button">일시정지 (Esc)</button>
   <button id="btnGiveup" type="button" class="danger">포기 처리</button>
   <button id="btnRank" type="button">현재 순위</button>
@@ -380,6 +393,10 @@ const topAt = (map, x) => {
 /* ───────── 그리기 도구 ───────── */
 function rng(seed){ let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; }
 const hash = (a, b) => (((a * 73856093) ^ (b * 19349663)) >>> 0);
+// 오래된 사파리·안드로이드 웹뷰에 roundRect 가 없으면 직접 그린다
+if(!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r){ r = Math.min(r, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+}
 function rr(c, x, y, w, h, r){ c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); }
 function ell(c, x, y, rx, ry){ c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, Math.PI * 2); c.fill(); }
 
@@ -855,7 +872,11 @@ function placeThresholds(){
 }
 
 /* ───────── 화면 전환 ───────── */
-function show(id){ for(const s of ['setup', 'play', 'rank']) $('#' + s).hidden = s !== id; if(id === 'play') requestAnimationFrame(resize); }
+function show(id){ for(const s of ['setup', 'play', 'rank']) $('#' + s).hidden = s !== id; if(id === 'play'){ requestAnimationFrame(resize); keepAwake(); } }
+// 발표 중 화면이 꺼지지 않게(안드로이드·윈도우 크롬 지원, 안 되면 조용히 넘어간다)
+let wake = null;
+async function keepAwake(){ try{ if('wakeLock' in navigator && !wake){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } }catch(e){} }
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && !$('#play').hidden) keepAwake(); });
 function overlay(id){ for(const o of ['ovReady', 'ovCount', 'ovEnd', 'ovPause']) $('#' + o).hidden = o !== id; }
 
 const tourLook = id => { const t = store.tour; return t.looks && t.looks[id] != null ? t.looks[id] : Math.max(0, t.order.indexOf(id)); };
@@ -869,7 +890,7 @@ function enterPlay(k, mapId){
   show('play');
   const tour = k === 'tour';
   $('#hudKind').textContent = tour ? map.name : (k === 'practice' ? '연습장' : '시험 플레이 · ' + map.name);
-  $('#btnGiveup').hidden = !tour; $('#btnRank').hidden = !tour;
+  $('#btnGiveup').hidden = !tour; $('#btnRank').hidden = !tour; $('#touchpad').hidden = tour;
   $('#mcLabel').textContent = tour ? `대회 진행 · ${map.name}` : '기록이 남지 않는 연습이에요';
   if(tour){
     const t = store.tour, pl = curPlayer();
@@ -1104,6 +1125,28 @@ $('#btnLater').onclick = () => { const t = store.tour; const id = t.order.splice
 $('#btnNext').onclick = nextPlayer;
 $('#btnRetry').onclick = () => { if(kind === 'tour'){ delete store.tour.results[curPlayer().id]; save(); enterPlay('tour'); } else enterPlay(kind, game.map.id); };
 $('#btnPause').onclick = togglePause;
+// 전체 화면: 폰에서는 주소창이 사라지고 가로로 고정된다(아이폰 사파리는 지원하지 않아 버튼을 숨긴다)
+{
+  const de = document.documentElement, fsReq = de.requestFullscreen || de.webkitRequestFullscreen;
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  $('#btnFull').hidden = !fsReq;
+  $('#btnFull').onclick = async () => {
+    try{
+      if(fsEl()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      await fsReq.call(de);
+      try{ await screen.orientation.lock('landscape'); }catch(e){}
+    }catch(e){}
+  };
+  const onFs = () => { $('#btnFull').textContent = fsEl() ? '전체 화면 끄기' : '전체 화면'; requestAnimationFrame(resize); };
+  document.addEventListener('fullscreenchange', onFs); document.addEventListener('webkitfullscreenchange', onFs);
+}
+// 터치 기기용 시험 버튼(연습·시험 플레이에서만 보인다)
+for(const b of document.querySelectorAll('#touchpad button')){
+  const k = b.dataset.k;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); keys.add(k); if(game && game.state === 'ready') beginCountdown(); });
+  for(const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, () => keys.delete(k));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+}
 $('#btnResumeRun').onclick = togglePause;
 $('#btnGiveup').onclick = () => { if(game && (game.state === 'run' || game.state === 'pause')) confirmBox(`${curPlayer().name} 님을 포기 처리할까요?`, () => { if(game.state === 'pause') overlay(null); finishRun('dnf'); }); };
 $('#btnRank').onclick = () => { if(game && game.state === 'run') togglePause(); showRank(); };
