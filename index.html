@@ -428,9 +428,11 @@ const BG = {
     c.fillStyle = '#fff'; for(const s of d.stars){ c.globalAlpha = .6; c.fillRect(s.x, s.y, s.s, s.s); } c.globalAlpha = 1;
     c.fillStyle = '#fff3d2'; ell(c, 800 - cam * .02, 92, 36, 36);
     c.fillStyle = '#2a6377'; ell(c, 786 - cam * .02, 84, 30, 30);
-    for(const b of d.far){ const x = b.x - cam * .3; if(x > W || x + b.w < 0) continue;
+    // 창 불빛은 건물 기준 칸(열·줄)으로 정한다 — 화면 좌표로 정하면 카메라가 움직일 때마다 켜진 창이 바뀌어 깜빡인다
+    for(const b of d.far){ const x = Math.round(b.x - cam * .3); if(x > W || x + b.w < 0) continue;
       c.fillStyle = '#1b4559'; c.fillRect(x, H - 60 - b.h, b.w, b.h + 60);
-      c.fillStyle = '#ffcf7055'; for(let yy = H - 50 - b.h; yy < H; yy += 22) for(let xx = x + 6; xx < x + b.w - 8; xx += 14) if(hash(xx | 0, yy | 0) % 4 === 0) c.fillRect(xx, yy, 6, 9);
+      c.fillStyle = '#ffcf7055';
+      for(let row = 0, yy = H - 50 - b.h; yy < H; row++, yy += 22) for(let col = 0, xx = x + 6; xx < x + b.w - 8; col++, xx += 14) if(hash(b.x + col * 7, row * 13 + b.h) % 4 === 0) c.fillRect(xx, yy, 6, 9);
     }
     for(const b of d.mid){ const x = b.x - cam * .55; if(x > W || x + b.w < 0) continue;
       c.fillStyle = '#143a4c'; c.fillRect(x, H - b.h, b.w, b.h);
@@ -439,14 +441,15 @@ const BG = {
   office(c, m, cam){
     c.fillStyle = '#efe7da'; c.fillRect(0, 0, W, H);
     c.fillStyle = '#e2d7c4'; c.fillRect(0, 0, W, 26);
-    const px = cam * .7;
+    const px = Math.round(cam * .7);
     for(let i = 0; i < m.length / 520 + 2; i++){
       const x = 160 + i * 520 - px; if(x > W || x + 280 < 0) continue;
       c.fillStyle = '#fff'; rr(c, x - 8, 72, 296, 196, 10);
       const g = c.createLinearGradient(0, 80, 0, 260); g.addColorStop(0, '#13263d'); g.addColorStop(1, '#2d4e73');
       c.fillStyle = g; c.fillRect(x, 80, 280, 180);
       for(let k = 0; k < 7; k++){ const bh = 40 + hash(i, k) % 90; const bx = x + k * 40; c.fillStyle = '#0d1b2c'; c.fillRect(bx, 260 - bh, 36, bh);
-        c.fillStyle = '#ffd36b'; for(let yy = 266 - bh; yy < 252; yy += 14) if(hash(bx, yy) % 3 === 0) c.fillRect(bx + 8 + (hash(yy, bx) % 3) * 8, yy, 5, 6); }
+        // 불빛은 창틀 번호(i)·건물(k)·줄 기준 — 화면 좌표를 쓰면 움직일 때 깜빡인다
+        c.fillStyle = '#ffd36b'; for(let row = 0, yy = 266 - bh; yy < 252; row++, yy += 14){ const hv = hash(i * 31 + k, row + 7); if(hv % 3 === 0) c.fillRect(bx + 8 + (hv >> 3) % 3 * 8, yy, 5, 6); } }
       c.fillStyle = '#fff'; c.fillRect(x + 138, 80, 4, 180);
     }
     // 시계(23:58)와 회사 간판
@@ -1195,7 +1198,7 @@ function loop(now){
 syncSliders(); renderPlayers(); renderMaps(); renderStatus();
 requestAnimationFrame(loop);
 // 콘솔 점검용(맵 난이도 시뮬레이션 등)
-window.__race = {store, get game(){ return game; }, MAPS, newGame, step, topAt, catCanvas};
+window.__race = {store, get game(){ return game; }, MAPS, newGame, step, topAt, catCanvas, BG};
 }
 </script>
 </body>
