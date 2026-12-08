@@ -35,7 +35,51 @@ header.top .brand{font-size:15px;color:var(--mint);font-weight:700}
 header.top h1{margin:2px 0 0;font-size:clamp(34px,4.4vw,54px);line-height:1.05;color:#fff}
 header.top h1 small{font-size:.42em;color:var(--gold);margin-left:8px;vertical-align:middle}
 .status{background:var(--pine2);border:2px solid var(--pine3);padding:10px 14px;border-radius:14px;font-size:14px}
-.grid3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+/* 타이틀 */
+#setup{position:fixed;inset:0;overflow:hidden}
+#titleCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.title{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.2vh,12px);padding:16px;text-align:center}
+.tbrand{font-weight:700;font-size:clamp(13px,1.8vh,17px);color:#fff;background:#211a13aa;padding:4px 14px;border-radius:999px}
+.logo{margin:0;font-size:clamp(54px,min(12vw,15vh),140px);line-height:1;color:#fff;display:flex;justify-content:center;flex-wrap:wrap;
+  text-shadow:4px 4px 0 var(--ink),-4px 4px 0 var(--ink),4px -4px 0 var(--ink),-4px -4px 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 12px 0 var(--ink)}
+.logo span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+.logo span:nth-child(1){color:var(--gold)}.logo span:nth-child(2){color:#fff7ea;animation-delay:.12s}
+.logo span:nth-child(4){color:var(--tang);animation-delay:.3s}.logo span:nth-child(5){color:#fff7ea;animation-delay:.42s}.logo span:nth-child(6){color:var(--mint);animation-delay:.54s}
+.logo .gap{width:.3em;animation:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.08em) rotate(-3deg)}}
+.tsub{font-size:clamp(18px,3vh,28px);color:#fff;text-shadow:0 2px 0 var(--ink),0 0 12px #000a}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vh,12px);width:min(100%,520px);margin-top:clamp(6px,2vh,22px)}
+.mbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(19px,2.8vh,26px);padding:clamp(9px,1.6vh,15px) 20px;border-radius:18px;background:var(--cream);color:var(--ink);box-shadow:0 5px 0 #c9b391,0 10px 22px #0005;text-align:left}
+.mbtn.wide{grid-column:1/-1;justify-content:center;gap:14px}
+.mbtn small{font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbtn.primary{background:var(--tang);color:#fff;box-shadow:0 6px 0 var(--tang2),0 10px 22px #0005;font-size:clamp(24px,3.8vh,34px)}
+.mbtn.primary small{color:#fff;font-size:.7em}
+.mbtn:hover{background:#fff;transform:translateY(-2px)}
+.mbtn.primary:hover{background:#ff7b42}
+.mbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #c9b391}
+.badge{background:var(--tang);color:#fff;font-family:Jua;font-weight:400;font-size:.8em;min-width:1.7em;padding:0 .4em;border-radius:999px;text-align:center}
+.tstatus{font-size:14px;font-weight:700;color:#fff;background:#211a13aa;padding:5px 14px;border-radius:999px;margin-top:4px}
+.tmic{position:absolute;left:16px;bottom:14px;z-index:1;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#fff;background:#211a13aa;padding:6px 10px;border-radius:999px}
+.tmic i{display:block;width:110px;height:8px;border-radius:8px;background:#0006;overflow:hidden}
+.tmic b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold) 60%,var(--tang))}
+.tver{position:absolute;right:16px;bottom:14px;z-index:1;font-size:12px;color:#fff;opacity:.75}
+/* 창 */
+.win{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#0b1f1bcc;backdrop-filter:blur(3px);animation:fade .15s ease-out}
+.win .box{width:min(100%,520px);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 10px 0 #0004,0 24px 60px #0008;border:4px solid #fff;animation:pop .22s cubic-bezier(.2,1.4,.4,1)}
+.win .box.wide{width:min(100%,760px)}
+.whead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-18px -18px 14px;padding:12px 14px 12px 18px;background:var(--tang);color:#fff;border-radius:18px 18px 0 0}
+.whead h2{margin:0;color:#fff}
+.win .whead h2 small{color:#ffe7d6}
+.wclose{width:40px;height:40px;padding:0;border-radius:12px;background:#fff3;color:#fff;font-size:20px;flex:none}
+.wclose:hover{background:#fff5}
+.wfoot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+#maplist{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.mcard canvas{height:80px}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+@media(max-height:560px){.title{gap:2px;padding:8px}.tsub{display:none}.tmic{display:none}.menu{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,760px);margin-top:6px}.mbtn.wide{grid-column:1/-1}.mbtn{padding:8px 12px;font-size:18px}.mbtn.primary{font-size:22px}.mbtn small{display:none}.tstatus{display:none}}
+@media(max-width:420px){.mbtn small{display:none}}
+@media(prefers-reduced-motion:reduce){.logo span{animation:none}.win,.win .box{animation:none}}
 .panel{background:var(--cream);color:var(--ink);border-radius:22px;padding:18px}
 .panel h2{margin:0 0 12px;font-size:26px;display:flex;align-items:baseline;gap:8px}
 .panel h2 small{font-family:"Noto Sans KR";font-size:13px;color:var(--mute);font-weight:400}
@@ -143,70 +187,77 @@ tr:last-child td{border-bottom:0}
 .ov{overflow:auto}
 .pod .catpic{margin:0 auto 2px}
 .who{display:inline-flex;align-items:center;gap:8px}
-@media(max-width:1000px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#pMic{grid-column:1/-1}}
-@media(max-width:640px){.grid3{grid-template-columns:minmax(0,1fr)}.field{grid-template-columns:80px minmax(0,1fr) 40px}.podium{gap:6px}.pod{padding:10px 6px}}
+@media(max-width:640px){.field{grid-template-columns:80px minmax(0,1fr) 40px}.podium{gap:6px}.pod{padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
 
-<!-- ───────── 설정 화면 ───────── -->
+<!-- ───────── 타이틀 화면 + 창 ───────── -->
 <section id="setup">
- <div class="wrap">
-  <header class="top">
-   <div>
-    <div class="brand">나날이 스튜디오 · 2026 송년회</div>
-    <h1 class="disp">목청 레이스<small>가제 · 초안</small></h1>
-   </div>
-   <div class="status" id="tourStatus">진행 중인 대회 없음</div>
-  </header>
+ <canvas id="titleCv" aria-hidden="true"></canvas>
+ <div class="title">
+  <div class="tbrand">나날이 스튜디오 · 2026 송년회</div>
+  <h1 class="logo disp" aria-label="목청 레이스"><span>목</span><span>청</span><span class="gap"></span><span>레</span><span>이</span><span>스</span></h1>
+  <div class="tsub disp">작게 말하면 걷고, 크게 외치면 점프!</div>
+  <nav class="menu" aria-label="메뉴">
+   <button id="btnResume" type="button" class="mbtn primary wide" hidden>대회 이어하기 <small>▶</small></button>
+   <button id="btnTour" type="button" class="mbtn primary wide">대회 시작 <small>▶</small></button>
+   <button id="btnPractice" type="button" class="mbtn">연습하기</button>
+   <button id="btnOpenPlayers" type="button" class="mbtn">참가자 <b class="badge" id="menuPcount">0</b></button>
+   <button id="btnOpenMaps" type="button" class="mbtn">맵 선택 <small id="menuMap"></small></button>
+   <button id="btnOpenMic" type="button" class="mbtn">마이크 <small id="menuMic">꺼짐</small></button>
+   <button id="btnResult" type="button" class="mbtn wide" hidden>순위 보기</button>
+  </nav>
+  <div class="tstatus" id="tourStatus">진행 중인 대회 없음</div>
+ </div>
+ <div class="tmic" title="마이크 소리 크기"><span>소리</span><i><b id="titleLvl"></b></i></div>
+ <div class="tver">가제 · 초안</div>
 
-  <div class="grid3">
-   <div class="panel" id="pPlayers">
-    <h2 class="disp">참가자 <small id="pcount">0명</small></h2>
-    <form id="addForm" autocomplete="off">
-     <input id="addName" placeholder="이름 (쉼표로 여러 명)" aria-label="참가자 이름">
-     <button class="primary" type="submit">추가</button>
-    </form>
-    <ol id="plist"></ol>
-    <div class="row">
-     <button id="btnShuffle" type="button">순서 섞기</button>
-     <button id="btnClearPlayers" type="button" class="ghost">모두 지우기</button>
-    </div>
-    <p class="hint">위에서부터 순서대로 진행돼요. ▲▼로 순서를 바꿀 수 있어요.</p>
+ <div class="win" id="winPlayers" hidden role="dialog" aria-modal="true" aria-labelledby="wtPlayers">
+  <div class="box panel">
+   <div class="whead"><h2 class="disp" id="wtPlayers">참가자 <small id="pcount">0명</small></h2><button type="button" class="wclose" data-close aria-label="닫기">✕</button></div>
+   <form id="addForm" autocomplete="off">
+    <input id="addName" placeholder="이름 (쉼표로 여러 명)" aria-label="참가자 이름">
+    <button class="primary" type="submit">추가</button>
+   </form>
+   <ol id="plist"></ol>
+   <div class="row">
+    <button id="btnShuffle" type="button">순서 섞기</button>
+    <button id="btnClearPlayers" type="button" class="ghost">모두 지우기</button>
    </div>
-
-   <div class="panel" id="pMaps">
-    <h2 class="disp">맵 고르기 <small>초안 2종 · 골라서 대회 맵으로</small></h2>
-    <div id="maplist"></div>
-   </div>
-
-   <div class="panel" id="pMic">
-    <h2 class="disp">마이크</h2>
-    <div class="row">
-     <button id="btnMic" class="primary" type="button">마이크 켜기</button>
-     <select id="micSel" aria-label="마이크 장치" hidden></select>
-    </div>
-    <div class="meter" id="setupMeter"><i></i><em data-l="걷기"></em><em data-l="점프"></em></div>
-    <div class="meterlbl"><span>조용</span><span id="lvlNum">0</span><span>최대</span></div>
-    <div class="field"><label for="sWalk">걷기 기준</label><input type="range" id="sWalk" min="5" max="90"><output id="oWalk"></output></div>
-    <div class="field"><label for="sJump">점프 기준</label><input type="range" id="sJump" min="15" max="98"><output id="oJump"></output></div>
-    <div class="field"><label for="sGain">마이크 감도</label><input type="range" id="sGain" min="-20" max="20"><output id="oGain"></output></div>
-    <div class="field"><label for="sLimit">제한 시간</label><input type="range" id="sLimit" min="60" max="300" step="10"><output id="oLimit"></output></div>
-    <div class="row" style="margin-top:12px">
-     <button id="btnCalib" type="button">주변 소음 맞추기 (2초)</button>
-    </div>
-    <p class="hint" id="calibMsg">시끄러운 행사장이면 꼭 눌러 주세요. 조용히 있는 동안 소음을 재서 걷기 기준을 그 위로 올려요.</p>
-    <p class="hint kbdhint">마이크 없이 시험할 땐 키보드로: <span class="kbd">→</span> 누르고 있기 = 작은 소리(걷기), <span class="kbd">Space</span> = 큰 소리(점프)</p>
-   </div>
+   <p class="hint">위에서부터 순서대로 진행돼요. ▲▼로 순서를 바꿀 수 있어요. 고양이는 사람마다 자동으로 달라요.</p>
+   <div class="wfoot"><button type="button" class="primary" data-close>확인</button></div>
   </div>
+ </div>
 
-  <div class="actions">
-   <button id="btnPractice" type="button">연습장 (테스트 맵)</button>
-   <button id="btnTry" type="button">고른 맵 시험 플레이</button>
-   <button id="btnResult" type="button" hidden>현재 순위 보기</button>
-   <button id="btnResume" type="button" class="primary" hidden>대회 이어하기</button>
-   <button id="btnTour" type="button" class="primary">대회 시작</button>
+ <div class="win" id="winMaps" hidden role="dialog" aria-modal="true" aria-labelledby="wtMaps">
+  <div class="box panel wide">
+   <div class="whead"><h2 class="disp" id="wtMaps">맵 선택 <small>초안 2종 · 골라서 대회 맵으로</small></h2><button type="button" class="wclose" data-close aria-label="닫기">✕</button></div>
+   <div id="maplist"></div>
+   <div class="wfoot"><button id="btnTry" type="button">이 맵 시험 플레이</button><button type="button" class="primary" data-close>이 맵으로 할게요</button></div>
+  </div>
+ </div>
+
+ <div class="win" id="winMic" hidden role="dialog" aria-modal="true" aria-labelledby="wtMic">
+  <div class="box panel" id="pMic">
+   <div class="whead"><h2 class="disp" id="wtMic">마이크 설정</h2><button type="button" class="wclose" data-close aria-label="닫기">✕</button></div>
+   <div class="row">
+    <button id="btnMic" class="primary" type="button">마이크 켜기</button>
+    <select id="micSel" aria-label="마이크 장치" hidden></select>
+   </div>
+   <div class="meter" id="setupMeter"><i></i><em data-l="걷기"></em><em data-l="점프"></em></div>
+   <div class="meterlbl"><span>조용</span><span id="lvlNum">0</span><span>최대</span></div>
+   <div class="field"><label for="sWalk">걷기 기준</label><input type="range" id="sWalk" min="5" max="90"><output id="oWalk"></output></div>
+   <div class="field"><label for="sJump">점프 기준</label><input type="range" id="sJump" min="15" max="98"><output id="oJump"></output></div>
+   <div class="field"><label for="sGain">마이크 감도</label><input type="range" id="sGain" min="-20" max="20"><output id="oGain"></output></div>
+   <div class="field"><label for="sLimit">제한 시간</label><input type="range" id="sLimit" min="60" max="300" step="10"><output id="oLimit"></output></div>
+   <div class="row" style="margin-top:12px">
+    <button id="btnCalib" type="button">주변 소음 맞추기 (2초)</button>
+   </div>
+   <p class="hint" id="calibMsg">시끄러운 행사장이면 꼭 눌러 주세요. 조용히 있는 동안 소음을 재서 걷기 기준을 그 위로 올려요.</p>
+   <p class="hint kbdhint">마이크 없이 시험할 땐 키보드로: <span class="kbd">→</span> 누르고 있기 = 작은 소리(걷기), <span class="kbd">Space</span> = 큰 소리(점프)</p>
+   <div class="wfoot"><button type="button" class="primary" data-close>확인</button></div>
   </div>
  </div>
 </section>
@@ -1166,10 +1217,13 @@ function renderMaps(){
 }
 function renderStatus(){
   const t = store.tour, active = t && t.idx < t.order.length;
+  $('#menuPcount').textContent = store.players.length;
+  $('#menuMap').textContent = mapById(active ? t.mapId : store.mapId).name;
   $('#tourStatus').textContent = !t ? '진행 중인 대회 없음' : active ? `대회 진행 중 · ${mapById(t.mapId).name} · ${t.idx}/${t.order.length}명 완료` : `지난 대회 종료 · ${mapById(t.mapId).name} · ${t.order.length}명`;
   $('#btnResume').hidden = !active; $('#btnResult').hidden = !t;
   $('#btnTour').classList.toggle('primary', !active);
-  $('#btnTour').textContent = active ? '새 대회로 다시 시작' : '대회 시작';
+  $('#btnTour').classList.toggle('wide', !active);
+  $('#btnTour').innerHTML = active ? '새 대회' : '대회 시작 <small>▶</small>';
 }
 function syncSliders(){
   const st = store.settings;
@@ -1179,7 +1233,23 @@ function syncSliders(){
   $('#sLimit').value = st.limit; $('#oLimit').textContent = st.limit + 's';
   placeThresholds();
 }
-function goMenu(){ game = null; overlay(null); renderPlayers(); renderMaps(); renderStatus(); syncSliders(); show('setup'); }
+function goMenu(){ game = null; overlay(null); closeWins(); renderPlayers(); renderMaps(); renderStatus(); syncSliders(); show('setup'); }
+
+/* 타이틀 메뉴의 창 */
+const WINS = ['winPlayers', 'winMaps', 'winMic'];
+function closeWins(){ for(const id of WINS) $('#' + id).hidden = true; renderStatus(); }
+function openWin(id){
+  closeWins(); $('#' + id).hidden = false;
+  if(id === 'winMaps') renderMaps();          // 썸네일은 보이는 크기로 그려야 해서 창을 연 뒤에 그린다
+  if(id === 'winPlayers') setTimeout(() => $('#addName').focus(), 50);
+}
+for(const id of WINS){
+  const w = $('#' + id);
+  w.addEventListener('click', e => { if(e.target === w || e.target.closest('[data-close]')) closeWins(); });
+}
+$('#btnOpenPlayers').onclick = () => openWin('winPlayers');
+$('#btnOpenMaps').onclick = () => openWin('winMaps');
+$('#btnOpenMic').onclick = () => openWin('winMic');
 
 let cfYes = null;
 function confirmBox(msg, yes){ $('#cfMsg').textContent = msg; cfYes = yes; $('#confirm').hidden = false; $('#cfNo').focus(); }
@@ -1190,7 +1260,7 @@ $('#addForm').addEventListener('submit', e => {
   e.preventDefault();
   const names = $('#addName').value.split(/[,\n]/).map(s => s.trim()).filter(Boolean);
   for(const n of names) store.players.push({id: uid(), name: n.slice(0, 20), look: nextLook()});
-  $('#addName').value = ''; save(); renderPlayers();
+  $('#addName').value = ''; save(); renderPlayers(); renderStatus();
 });
 $('#btnShuffle').onclick = () => { const a = store.players; for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } save(); renderPlayers(); };
 $('#btnClearPlayers').onclick = () => { if(store.players.length) confirmBox('참가자를 모두 지울까요?', () => { store.players = []; save(); renderPlayers(); }); };
@@ -1216,7 +1286,7 @@ $('#btnTry').onclick = () => enterPlay('try', store.mapId);
 $('#btnResume').onclick = () => enterPlay('tour');
 $('#btnResult').onclick = () => showRank();
 $('#btnTour').onclick = () => {
-  if(!store.players.length){ $('#addName').focus(); $('#addName').placeholder = '참가자를 먼저 넣어 주세요!'; return; }
+  if(!store.players.length){ openWin('winPlayers'); $('#addName').placeholder = '참가자를 먼저 넣어 주세요!'; return; }
   const go = () => {
     const names = {}, looks = {}; store.players.forEach(p => { names[p.id] = p.name; looks[p.id] = p.look; });
     store.tour = {mapId: store.mapId, order: store.players.map(p => p.id), names, looks, idx: 0, results: {}, created: Date.now()};
@@ -1264,10 +1334,40 @@ window.addEventListener('keydown', e => {
     if(e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowRight'){ keys.add(e.key); e.preventDefault(); return; }
     if(e.key === 'Escape'){ togglePause(); e.preventDefault(); }
     if(e.key === 'Enter' && game && game.state === 'ready' && $('#confirm').hidden){ beginCountdown(); e.preventDefault(); }
-  }else if(!$('#setup').hidden && (e.key === ' ' || e.key === 'ArrowRight') && !(e.target instanceof HTMLInputElement)){ keys.add(e.key); }
+  }else if(!$('#setup').hidden){
+    if(e.key === 'Escape' && WINS.some(id => $('#' + id).hidden === false)){ closeWins(); e.preventDefault(); return; }
+    if((e.key === ' ' || e.key === 'ArrowRight') && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLButtonElement)){ keys.add(e.key); }
+  }
 });
 window.addEventListener('keyup', e => keys.delete(e.key));
 window.addEventListener('blur', () => keys.clear());
+
+/* ───────── 타이틀 배경 ───────── */
+const tcv = $('#titleCv'), tctx = tcv.getContext('2d');
+const title = {t: 0, cats: []};
+function drawTitle(dt, lvl){
+  const dpr = Math.min(2, window.devicePixelRatio || 1), cw = tcv.clientWidth, ch = tcv.clientHeight;
+  if(tcv.width !== Math.round(cw * dpr) || tcv.height !== Math.round(ch * dpr)){ tcv.width = Math.round(cw * dpr); tcv.height = Math.round(ch * dpr); }
+  title.t += dt;
+  const map = mapById(store.tour && store.tour.idx < store.tour.order.length ? store.tour.mapId : store.mapId), th = map.theme;
+  const k = Math.max(cw / W, ch / H) * dpr, c = tctx;   // 화면을 꽉 채우게(잘리는 쪽은 위·옆)
+  c.setTransform(k, 0, 0, k, (tcv.width - W * k) / 2, tcv.height - H * k);
+  const cam = (title.t * 70) % (map.length - W);
+  BG[th](c, map, cam, title.t);
+  c.save(); c.translate(-cam, 0); SOLID[th](c, {x: -200, y: 460, w: map.length + W + 400, h: 240, k: ''}); c.restore();
+  const looks = store.players.length ? store.players.slice(0, 10).map(p => p.look) : [0, 1, 2, 3, 4, 5];
+  while(title.cats.length < looks.length) title.cats.push({y: 0, vy: 0, wait: Math.random() * 3});
+  const shout = mic.on && lvl >= store.settings.jump, gap = Math.min(90, (W - 160) / looks.length);
+  looks.forEach((look, i) => {
+    const q = title.cats[i];
+    q.wait -= dt;
+    if(q.y === 0 && (shout || q.wait <= 0)){ q.vy = -480 - Math.random() * 120; q.wait = 2 + Math.random() * 4; }
+    q.vy += GRAV * dt; q.y = Math.min(0, q.y + q.vy * dt); if(q.y === 0) q.vy = 0;
+    drawCat(c, 80 + i * gap, 426 + q.y, shout ? 95 : 0, title.t * 9 + i, 1, q.y < 0, look);
+  });
+  if(th === 'rooftop' || th === 'xmas'){ const d = decorFor(map); c.fillStyle = '#fff'; c.globalAlpha = .85;
+    for(const f of d.flakes){ const x = ((f.x - cam * .9 + title.t * f.vx) % (W + 20) + W + 20) % (W + 20) - 10, y = (f.y + title.t * f.vy) % H; c.fillRect(x, y, f.s, f.s); } c.globalAlpha = 1; }
+}
 
 /* ───────── 루프 ───────── */
 let last = performance.now();
@@ -1277,6 +1377,9 @@ function loop(now){
   const lvl = sampleLevel();
   if(!$('#setup').hidden){
     $('#setupMeter i').style.width = lvl + '%'; $('#lvlNum').textContent = Math.round(lvl);
+    $('#titleLvl').style.width = lvl + '%';
+    const micTxt = mic.on ? '켜짐' : '꺼짐'; if($('#menuMic').textContent !== micTxt) $('#menuMic').textContent = micTxt;
+    drawTitle(dt, lvl);
   }
   if(game && !$('#play').hidden){
     if(game.state === 'count'){
