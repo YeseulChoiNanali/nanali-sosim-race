@@ -209,7 +209,7 @@ tr:last-child td{border-bottom:0}
  <div class="title">
   <div class="tbrand">나날이 스튜디오 · 2026 송년회</div>
   <h1 class="logo disp" aria-label="소심 레이스"><span>소</span><span>심</span><span class="gap"></span><span>레</span><span>이</span><span>스</span></h1>
-  <div class="tsub disp">작게 말하면 걷고, 크게 외치면 점프!</div>
+  <div class="tsub disp">누가 누가 제일 먼저 도착할까?</div>
   <nav class="menu" aria-label="메뉴">
    <div class="mrow mmain">
     <button id="btnResume" type="button" class="mbtn primary" hidden>대회 이어하기 <small>▶</small></button>
@@ -222,12 +222,12 @@ tr:last-child td{border-bottom:0}
    <div class="mrow mopts">
     <button id="btnOpenPlayers" type="button" class="mopt"><span>참가자</span><b id="menuPcount">0명</b></button>
     <button id="btnOpenMaps" type="button" class="mopt"><span>맵</span><b id="menuMap"></b></button>
-    <button id="btnOpenMic" type="button" class="mopt"><span>마이크</span><b id="menuMic">꺼짐</b></button>
+    <button id="btnOpenMic" type="button" class="mopt"><span>설정</span><b id="menuMic">준비 전</b></button>
    </div>
   </nav>
   <div class="tstatus" id="tourStatus">진행 중인 대회 없음</div>
  </div>
- <div class="tmic" title="마이크 소리 크기"><span>소리</span><i><b id="titleLvl"></b></i></div>
+ <div class="tmic" hidden><i><b id="titleLvl"></b></i></div>
  <div class="tver">가제 · 초안</div>
 
  <div class="win" id="winPlayers" hidden role="dialog" aria-modal="true" aria-labelledby="wtPlayers">
@@ -257,7 +257,7 @@ tr:last-child td{border-bottom:0}
 
  <div class="win" id="winMic" hidden role="dialog" aria-modal="true" aria-labelledby="wtMic">
   <div class="box panel" id="pMic">
-   <div class="whead"><h2 class="disp" id="wtMic">마이크 설정</h2><button type="button" class="wclose" data-close aria-label="닫기">✕</button></div>
+   <div class="whead"><h2 class="disp" id="wtMic">설정</h2><button type="button" class="wclose" data-close aria-label="닫기">✕</button></div>
    <div class="row">
     <button id="btnMic" class="primary" type="button">마이크 켜기</button>
     <select id="micSel" aria-label="마이크 장치" hidden></select>
@@ -1445,7 +1445,7 @@ function loop(now){
   if(!$('#setup').hidden){
     $('#setupMeter i').style.width = lvl + '%'; $('#lvlNum').textContent = Math.round(lvl);
     $('#titleLvl').style.width = lvl + '%';
-    const micTxt = mic.on ? '켜짐' : '꺼짐'; if($('#menuMic').textContent !== micTxt) $('#menuMic').textContent = micTxt;
+    const micTxt = mic.on ? '준비 완료' : '준비 전'; if($('#menuMic').textContent !== micTxt) $('#menuMic').textContent = micTxt;
     drawTitle(dt, lvl);
   }
   if(game && !$('#play').hidden){
