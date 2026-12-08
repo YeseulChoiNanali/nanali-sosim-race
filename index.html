@@ -177,7 +177,7 @@ tr:last-child td{border-bottom:0}
    </div>
 
    <div class="panel" id="pMaps">
-    <h2 class="disp">맵 고르기 <small>초안 4종 · 골라서 대회 맵으로</small></h2>
+    <h2 class="disp">맵 고르기 <small>초안 2종 · 골라서 대회 맵으로</small></h2>
     <div id="maplist"></div>
    </div>
 
@@ -346,42 +346,25 @@ const MAPS = [
     movers: [], hazards: [], checkpoints: [],
     signs: [[110, '작게 "아~" → 걸어요'], [520, '구멍 앞에서 크게! → 점프'], [1120, '길게 외칠수록 높이 떠요'], [1900, '깃발까지 가면 끝!']]},
 
+  // 목소리로 하는 게임이라 목이 아프지 않게 맵마다 꼭 필요한 점프를 5~6번으로 맞췄다(장애물 사이를 길게 띄워 한 번에 두 개를 넘기 어렵게).
+  // 내려가는 틈은 걸어서 떨어지듯 건너고, 곤돌라·엘리베이터는 기다렸다 타면 된다.
   {id: 'rooftop', theme: 'rooftop', name: '눈 오는 옥상 퇴근길', tag: '초안 A', stars: 2,
-    desc: '건물 옥상을 건너 송년회장까지. 오르락내리락 + 흔들리는 곤돌라.',
-    length: 5400, spawn: 80, goal: 5130,
-    solids: [S(0, 460, 600), S(710, 420, 380), S(1220, 380, 300), S(1620, 440, 420), S(2170, 370, 290), S(2570, 310, 210),
-      S(3080, 420, 550), B(3330, 360, 60, 60, 'chimney'), S(3770, 380, 260), S(4170, 330, 210), S(4500, 440, 900)],
-    movers: [{x: 2840, y: 360, w: 120, h: 18, ay: 70, period: 3.2}],
-    hazards: [], checkpoints: [1650, 2590, 3110, 4520], signs: [[150, '송년회장까지 달려!']]},
+    desc: '건물 옥상을 건너 송년회장까지. 굴뚝을 넘고 흔들리는 곤돌라를 타요.',
+    length: 5050, spawn: 80, goal: 4690,
+    solids: [S(0, 460, 640), S(760, 420, 420), S(1250, 450, 390), S(1780, 380, 620), B(2120, 320, 60, 60, 'chimney'),
+      S(2470, 430, 300), S(3160, 400, 600), S(3920, 380, 300), S(4290, 440, 760)],
+    movers: [{x: 2860, y: 380, w: 120, h: 18, ay: 60, period: 3.2}],
+    hazards: [], checkpoints: [1290, 2510, 3200, 4330], signs: [[150, '송년회장까지 달려!']]},
 
-  {id: 'office', theme: 'office', name: '야근 탈출 사무실', tag: '초안 B', stars: 3,
-    desc: '책상·복사기를 넘고 쏟은 커피는 피해서 퇴근 문으로. 엘리베이터 타이밍이 관건.',
-    length: 5200, spawn: 80, goal: 4950,
-    solids: [S(0, 460, 1400, 'floor'), B(500, 400, 160, 60, 'desk'), B(1020, 360, 140, 100, 'shelf'),
-      S(1560, 460, 900, 'floor'), B(1800, 380, 80, 80, 'printer'), B(2460, 540, 120, 160, 'pit'), S(2580, 300, 700, 'floor'), B(2850, 250, 60, 50, 'monitor'),
-      S(3280, 460, 700, 'floor'), B(3450, 410, 100, 50, 'desk'), B(3650, 350, 100, 110, 'shelf'), S(4110, 460, 930, 'floor')],
-    movers: [{x: 2470, y: 380, w: 100, h: 18, ay: 90, period: 3.6}],
-    hazards: [[2000, 450, 130, 10], [2250, 450, 100, 10], [3120, 290, 80, 10], [4400, 450, 120, 10]],
-    checkpoints: [1600, 2640, 4150], signs: [[120, '오늘은 칼퇴!'], [1900, '커피 밟으면 미끄덩'], [2150, '엘리베이터는 조용히 기다려요']]},
-
-  {id: 'forest', theme: 'forest', name: '숲속 섬 징검다리', tag: '초안 C', stars: 3,
-    desc: '물 위 섬과 떠다니는 통나무를 건너요. 가시덤불 조심.',
-    length: 5300, spawn: 80, goal: 5050,
-    solids: [S(0, 440, 520), S(640, 420, 220), S(1240, 400, 260), S(1620, 350, 150), S(1880, 410, 200), S(2460, 380, 380),
-      S(2980, 330, 120, 'stump'), S(3220, 280, 120, 'stump'), S(3480, 400, 300), S(4120, 420, 260), S(4520, 440, 740)],
-    movers: [{x: 900, y: 440, w: 150, h: 22, ax: 70, period: 3, k: 'log'}, {x: 2200, y: 430, w: 130, h: 22, ax: 60, period: 2.6, k: 'log'},
-      {x: 3880, y: 380, w: 110, h: 20, ay: 60, period: 2.8, k: 'leaf'}],
-    hazards: [[2600, 355, 70, 25], [4750, 415, 80, 25]],
-    checkpoints: [1250, 2480, 3500, 4130], signs: [[130, '물에 빠지면 처음부터!']]},
-
-  {id: 'cafe', theme: 'cafe', name: '카페 주방 대소동', tag: '초안 D', stars: 2,
-    desc: '카운터와 컵 탑을 넘고 뜨거운 팬은 점프! 움직이는 쟁반을 타고 케이크까지.',
-    length: 4700, spawn: 80, goal: 4420,
-    solids: [S(0, 450, 560), B(380, 390, 50, 60, 'cups'), S(680, 410, 300), S(1100, 360, 200), S(1700, 420, 400), B(1900, 340, 60, 80, 'cups'),
-      S(2220, 380, 180), S(2520, 330, 160), S(2800, 400, 500), B(3100, 320, 90, 80, 'stand'), S(3420, 360, 160), S(3920, 420, 700)],
-    movers: [{x: 1400, y: 380, w: 140, h: 16, ax: 70, period: 3.2}, {x: 3680, y: 340, w: 120, h: 16, ay: 70, period: 3}],
-    hazards: [[2950, 385, 90, 15], [4150, 405, 90, 15]],
-    checkpoints: [1720, 2820, 3940], signs: [[130, '라떼 바다에 빠지지 마!']]},
+  {id: 'xmas', theme: 'xmas', name: '크리스마스 마을', tag: '초안 B', stars: 2,
+    desc: '눈 쌓인 마을을 지나 트리 앞 파티장까지. 선물 상자·눈사람을 넘고 썰매를 타요.',
+    length: 5100, spawn: 80, goal: 4880,
+    solids: [S(0, 460, 1500, 'snow'), B(520, 400, 130, 60, 'gift'),
+      S(1640, 460, 1060, 'snow'), B(1840, 380, 80, 80, 'snowman'), B(2700, 540, 120, 160, 'pit'), S(2820, 300, 700, 'house'),
+      S(3520, 460, 600, 'snow'), S(4260, 460, 840, 'snow')],
+    movers: [{x: 2710, y: 380, w: 100, h: 18, ay: 90, period: 3.6}],
+    hazards: [[2300, 450, 120, 10]],
+    checkpoints: [1680, 2860, 3560, 4300], signs: [[120, '메리 크리스마스!'], [2150, '호랑가시 덤불은 따가워요'], [2560, '썰매는 조용히 기다려요']]},
 ];
 const mapById = id => MAPS.find(m => m.id === id) || MAPS[1];
 const topAt = (map, x) => {
@@ -458,6 +441,45 @@ const BG = {
     const sx = 260 - cam; if(sx > -400 && sx < W){ c.fillStyle = '#ff6a2b'; rr(c, sx, 300, 230, 56, 12); c.fillStyle = '#fff'; c.font = '30px Jua, sans-serif'; c.textAlign = 'center'; c.fillText('나날이 스튜디오', sx + 115, 338); }
     for(let i = 0; i < m.length / 300 + 2; i++){ const x = i * 300 - cam; if(x < -100 || x > W) continue; c.fillStyle = '#fffbe6'; c.fillRect(x, 26, 90, 8); c.fillStyle = '#fff9d81c'; c.beginPath(); c.moveTo(x, 34); c.lineTo(x + 90, 34); c.lineTo(x + 140, 300); c.lineTo(x - 50, 300); c.fill(); }
   },
+  xmas(c, m, cam, t){
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#8fc3e6'); g.addColorStop(1, '#eaf5fd');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // 먼 눈 언덕
+    c.fillStyle = '#f7fbff'; c.beginPath(); c.moveTo(0, H);
+    for(let x = 0; x <= W; x += 20) c.lineTo(x, 300 + Math.sin((x + cam * .2) / 160) * 26 + Math.sin((x + cam * .2) / 61) * 8);
+    c.lineTo(W, H); c.fill();
+    // 집(장식·불빛은 집 번호로 정한다 — 화면 좌표로 정하면 움직일 때 깜빡인다)
+    const walls = ['#f4d7a8', '#f2b8a0', '#cfe3c4', '#f6e7c8', '#d9c9ee'];
+    const hx = cam * .45;
+    for(let i = 0; i < m.length / 260 + 4; i++){
+      const x = Math.round(80 + i * 260 - hx); if(x > W + 20 || x < -200) continue;
+      const hh = 70 + hash(i, 3) % 50, hw = 120 + hash(i, 5) % 40, by = 420;
+      c.fillStyle = walls[i % walls.length]; c.fillRect(x, by - hh, hw, hh + 40);
+      c.fillStyle = '#b23a48'; c.beginPath(); c.moveTo(x - 14, by - hh + 2); c.lineTo(x + hw / 2, by - hh - 46); c.lineTo(x + hw + 14, by - hh + 2); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - 16, by - hh + 2); c.lineTo(x + hw / 2, by - hh - 48); c.lineTo(x + hw + 16, by - hh + 2); c.lineTo(x + hw + 6, by - hh + 8); c.lineTo(x + hw / 2, by - hh - 34); c.lineTo(x - 6, by - hh + 8); c.fill();
+      c.fillStyle = '#ffd97a'; c.fillRect(x + 16, by - hh + 20, 24, 24); c.fillRect(x + hw - 40, by - hh + 20, 24, 24);
+      c.fillStyle = '#8a5a33'; rr(c, x + hw / 2 - 13, by - 40, 26, 40, 6);
+      c.strokeStyle = '#2f8f5b'; c.lineWidth = 5; c.beginPath(); c.arc(x + hw / 2, by - hh + 30, 10, 0, 7); c.stroke(); c.fillStyle = '#e2365b'; ell(c, x + hw / 2, by - hh + 41, 3, 3);
+    }
+    // 앞쪽 트리(전구는 트리 번호·자리로 정하고 시간으로만 반짝인다)
+    const tx = cam * .65, bulbs = ['#ffc83d', '#e2365b', '#6aa7ff', '#fff'];
+    for(let i = 0; i < m.length / 340 + 4; i++){
+      const x = Math.round(200 + i * 340 - tx), th = 110 + hash(i, 9) % 50, by = 470; if(x > W + 60 || x < -60) continue;
+      c.fillStyle = '#6b4226'; c.fillRect(x - 6, by - 14, 12, 14);
+      for(let k = 0; k < 3; k++){ const ty = by - 14 - k * th / 4, tw = 46 - k * 11;
+        c.fillStyle = '#2f8f5b'; c.beginPath(); c.moveTo(x - tw, ty); c.lineTo(x, ty - th / 2.2); c.lineTo(x + tw, ty); c.fill();
+        c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - tw, ty); c.quadraticCurveTo(x, ty - 10, x + tw, ty); c.lineTo(x + tw - 6, ty + 3); c.quadraticCurveTo(x, ty - 4, x - tw + 6, ty + 3); c.fill(); }
+      for(let k = 0; k < 6; k++){ c.globalAlpha = .55 + .45 * Math.sin(t * 4 + i * 1.7 + k * 2.1); c.fillStyle = bulbs[(i + k) % 4]; ell(c, x - 26 + (hash(i, k) % 52), by - 24 - (hash(k, i) % (th - 50)), 3, 3); }
+      c.globalAlpha = 1; c.fillStyle = '#ffc83d'; ell(c, x, by - 14 - th / 2.2 - 4, 6, 6);
+    }
+    // 위에 걸린 전구 줄
+    const lx = cam * .9, i0 = Math.floor(lx / 48);
+    c.strokeStyle = '#3c5a46'; c.lineWidth = 2; c.beginPath();
+    for(let i = i0 - 1; i < i0 + W / 48 + 2; i++){ const x = i * 48 - lx; c.lineTo(x, 22 + Math.abs(Math.sin(i * .9)) * 10); } c.stroke();
+    for(let i = i0 - 1; i < i0 + W / 48 + 2; i++){ const x = i * 48 - lx;
+      c.globalAlpha = .6 + .4 * Math.sin(t * 5 + i * 2.3); c.fillStyle = bulbs[((i % 4) + 4) % 4]; ell(c, x, 30 + Math.abs(Math.sin(i * .9)) * 10, 4, 6); }
+    c.globalAlpha = 1;
+  },
   forest(c, m, cam){
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#86d3fb'); g.addColorStop(1, '#e4f7ff');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
@@ -520,6 +542,36 @@ const SOLID = {
     c.fillStyle = '#5d6b85'; c.fillRect(s.x, s.y, s.w, 16);
     c.fillStyle = '#8796b2'; c.fillRect(s.x, s.y, s.w, 5);
   },
+  xmas(c, s){
+    if(s.k === 'pit') return;
+    if(s.k === 'gift'){
+      c.fillStyle = '#e2365b'; rr(c, s.x, s.y + 6, s.w, s.h - 6, 6); c.fillStyle = '#c22f45'; c.fillRect(s.x + s.w - 14, s.y + 6, 14, s.h - 6);
+      c.fillStyle = '#ffc83d'; c.fillRect(s.x + s.w / 2 - 7, s.y + 6, 14, s.h - 6); c.fillRect(s.x, s.y + 22, s.w, 12);
+      c.fillStyle = '#c22f45'; rr(c, s.x - 4, s.y, s.w + 8, 14, 5); c.fillStyle = '#ffc83d'; c.fillRect(s.x + s.w / 2 - 7, s.y, 14, 14);
+      ell(c, s.x + s.w / 2 - 12, s.y - 6, 11, 7); ell(c, s.x + s.w / 2 + 12, s.y - 6, 11, 7); c.fillStyle = '#e0a52a'; ell(c, s.x + s.w / 2, s.y - 4, 5, 5);
+      return;
+    }
+    if(s.k === 'snowman'){ const cx = s.x + s.w / 2;
+      c.fillStyle = '#fff'; ell(c, cx, s.y + 56, 30, 25); ell(c, cx, s.y + 22, 20, 18);
+      c.strokeStyle = '#b9cfe0'; c.lineWidth = 2; c.beginPath(); c.ellipse(cx, s.y + 56, 30, 25, 0, 0, 7); c.stroke(); c.beginPath(); c.ellipse(cx, s.y + 22, 20, 18, 0, 0, 7); c.stroke();
+      c.fillStyle = '#211a13'; ell(c, cx - 6, s.y + 18, 2.6, 2.8); ell(c, cx + 7, s.y + 18, 2.6, 2.8); ell(c, cx, s.y + 50, 2.5, 2.5); ell(c, cx, s.y + 62, 2.5, 2.5);
+      c.fillStyle = '#ff8a3d'; c.beginPath(); c.moveTo(cx, s.y + 23); c.lineTo(cx + 15, s.y + 26); c.lineTo(cx, s.y + 28); c.fill();
+      c.fillStyle = '#e2365b'; rr(c, cx - 18, s.y + 34, 36, 8, 4); c.fillRect(cx + 6, s.y + 38, 8, 16);
+      c.fillStyle = '#2a2f3a'; c.fillRect(cx - 14, s.y + 2, 28, 5); c.fillRect(cx - 10, s.y - 14, 20, 18);
+      return;
+    }
+    if(s.k === 'house'){
+      c.fillStyle = '#f2c99a'; c.fillRect(s.x, s.y, s.w, s.h); c.fillStyle = '#e3b483'; c.fillRect(s.x + s.w - 16, s.y, 16, s.h);
+      for(let xx = s.x + 40; xx < s.x + s.w - 60; xx += 110){ c.fillStyle = '#ffd97a'; rr(c, xx, s.y + 46, 44, 50, 6); c.fillStyle = '#c98a4b'; c.fillRect(xx + 20, s.y + 46, 4, 50); c.fillRect(xx, s.y + 69, 44, 4); }
+      c.fillStyle = '#b23a48'; c.fillRect(s.x - 6, s.y, s.w + 12, 14);
+      snowCap(c, s.x - 6, s.y - 2, s.w + 12);
+      return;
+    }
+    c.fillStyle = '#dbe8f2'; c.fillRect(s.x, s.y, s.w, s.h);
+    c.fillStyle = '#c7d9e7'; c.fillRect(s.x + s.w - 14, s.y, 14, s.h);
+    c.fillStyle = '#c3d6e5'; for(let xx = s.x + 30; xx < s.x + s.w - 30; xx += 90) ell(c, xx + (hash(xx, s.y) % 30), s.y + 60 + hash(s.y, xx) % 60, 16, 5);
+    c.fillStyle = '#fff'; rr(c, s.x - 4, s.y - 4, s.w + 8, 20, 10);
+  },
   forest(c, s){
     if(s.k === 'stump'){ c.fillStyle = '#8a5a33'; c.fillRect(s.x + 6, s.y, s.w - 12, s.h); c.fillStyle = '#74492a'; c.fillRect(s.x + s.w - 26, s.y, 14, s.h); c.fillStyle = '#d9a86c'; ell(c, s.x + s.w / 2, s.y + 2, s.w / 2 - 6, 9); c.strokeStyle = '#a8763f'; c.lineWidth = 2; c.beginPath(); c.ellipse(s.x + s.w / 2, s.y + 2, s.w / 4, 4, 0, 0, 7); c.stroke(); return; }
     c.fillStyle = '#9a6a3e'; rr(c, s.x, s.y, s.w, s.h, 16);
@@ -547,6 +599,12 @@ const MOVER = {
   office(c, m){ c.strokeStyle = '#6d5f50'; c.lineWidth = 2; c.beginPath(); c.moveTo(m.cx + m.w / 2, 26); c.lineTo(m.cx + m.w / 2, m.cy); c.stroke();
     c.fillStyle = '#8d99a6'; rr(c, m.cx, m.cy, m.w, m.h, 3); c.fillStyle = '#211a13';
     for(let xx = 0; xx < m.w; xx += 16){ c.fillStyle = (xx / 16) % 2 ? '#211a13' : '#ffc83d'; c.fillRect(m.cx + xx, m.cy + m.h - 6, Math.min(16, m.w - xx), 6); } },
+  xmas(c, m){
+    c.strokeStyle = '#ffc83d'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(m.cx - 4, m.cy + m.h + 6); c.lineTo(m.cx + m.w + 2, m.cy + m.h + 6); c.quadraticCurveTo(m.cx + m.w + 16, m.cy + m.h + 6, m.cx + m.w + 12, m.cy + m.h - 6); c.stroke();
+    c.lineWidth = 3; c.beginPath(); c.moveTo(m.cx + 16, m.cy + m.h); c.lineTo(m.cx + 16, m.cy + m.h + 6); c.moveTo(m.cx + m.w - 16, m.cy + m.h); c.lineTo(m.cx + m.w - 16, m.cy + m.h + 6); c.stroke();
+    c.fillStyle = '#c22f45'; rr(c, m.cx, m.cy, m.w, m.h + 2, 7); c.fillStyle = '#e2365b'; rr(c, m.cx, m.cy, m.w, 7, 4);
+    c.fillStyle = '#ffc83d'; for(let xx = 12; xx < m.w - 8; xx += 22) ell(c, m.cx + xx, m.cy + 12, 2.5, 2.5);
+  },
   forest(c, m){ if(m.k === 'leaf'){ c.fillStyle = '#3f9a4f'; ell(c, m.cx + m.w / 2, m.cy + 8, m.w / 2 + 6, 13); c.fillStyle = '#5cc061'; ell(c, m.cx + m.w / 2, m.cy + 5, m.w / 2, 9); return; }
     c.fillStyle = '#8a5a33'; rr(c, m.cx, m.cy, m.w, m.h, 11); c.fillStyle = '#a8763f'; c.fillRect(m.cx + 8, m.cy + 4, m.w - 16, 3); c.fillStyle = '#d9a86c'; ell(c, m.cx + m.w - 6, m.cy + m.h / 2, 6, m.h / 2); },
   cafe(c, m){ c.fillStyle = '#b9c2cc'; rr(c, m.cx - 4, m.cy, m.w + 8, m.h, 8); c.fillStyle = '#e6ebf0'; rr(c, m.cx, m.cy, m.w, m.h - 5, 6); c.fillStyle = '#fff'; c.fillRect(m.cx + 10, m.cy + 3, 30, 3); },
@@ -556,6 +614,12 @@ function drawHazard(c, th, hz, t){
   const [x, y, w, h] = hz;
   if(th === 'office'){ c.fillStyle = '#6b3e1e'; ell(c, x + w / 2, y + h / 2 + 2, w / 2, h / 2 + 3); c.fillStyle = '#8a5530'; ell(c, x + w / 2 - 6, y + h / 2, w / 2 - 14, h / 2); c.fillStyle = '#ffffffaa'; ell(c, x + w / 3, y + 3, 8, 2);
     c.fillStyle = '#fff'; rr(c, x + w - 10, y - 16, 18, 16, 3); c.fillStyle = '#6b3e1e'; c.fillRect(x + w - 8, y - 6, 14, 3); return; }
+  if(th === 'xmas'){
+    for(let i = 0; i < w; i += 20){ const lx = x + i + 10, ly = y + 2 - (i % 40 ? 2 : 6);
+      c.fillStyle = i % 40 ? '#2f8f5b' : '#257548'; c.beginPath();
+      for(let k = 0; k < 10; k++){ const a = k / 10 * Math.PI * 2, r = k % 2 ? 7 : 15; c.lineTo(lx + Math.cos(a) * r, ly + Math.sin(a) * r * .55); } c.fill(); }
+    c.fillStyle = '#e2365b'; for(let i = 14; i < w - 6; i += 26){ ell(c, x + i, y - 2, 4, 4); ell(c, x + i + 6, y + 2, 4, 4); }
+    return; }
   if(th === 'forest'){ c.fillStyle = '#4b2a5c'; for(let i = 0; i < w; i += 14){ c.beginPath(); c.moveTo(x + i, y + h); c.lineTo(x + i + 7, y - 2 - (i % 28 ? 4 : 0)); c.lineTo(x + i + 14, y + h); c.fill(); }
     c.fillStyle = '#6c3e83'; ell(c, x + w / 2, y + h - 4, w / 2, 9); c.fillStyle = '#e2365b'; ell(c, x + 14, y + 10, 3.5, 3.5); ell(c, x + w - 18, y + 8, 3.5, 3.5); return; }
   if(th === 'cafe'){ c.fillStyle = '#ff6a2b44'; ell(c, x + w / 2, y + h, w / 2 + 14, 14); c.fillStyle = '#2a2622'; rr(c, x, y + 2, w, h - 2, 6); c.fillRect(x + w - 2, y + 5, 34, 5); c.fillStyle = '#ff4a2b'; rr(c, x + 6, y, w - 12, 5, 3);
@@ -565,9 +629,17 @@ function drawHazard(c, th, hz, t){
 
 function drawGoal(c, map, g){
   const x = map.goal, base = topAt(map, x + 10), th = map.theme;
-  const label = {test: '도착', rooftop: '송년회장', office: '퇴근!', forest: '캠프', cafe: '케이크'}[th];
+  const label = {test: '도착', rooftop: '송년회장', office: '퇴근!', forest: '캠프', cafe: '케이크', xmas: '파티장'}[th];
   if(th === 'cafe'){ c.fillStyle = '#fff'; rr(c, x - 10, base - 14, 150, 14, 7); c.fillStyle = '#ffe7b0'; rr(c, x + 5, base - 70, 120, 56, 10); c.fillStyle = '#ffb3c1'; rr(c, x + 5, base - 74, 120, 16, 8); rr(c, x + 25, base - 112, 80, 40, 8); c.fillStyle = '#fff'; rr(c, x + 25, base - 116, 80, 12, 6);
     c.fillStyle = '#e2365b'; for(let i = 0; i < 4; i++) ell(c, x + 37 + i * 19, base - 120, 6, 6); c.fillStyle = '#ffc83d'; c.fillRect(x + 63, base - 146, 4, 26); ell(c, x + 65, base - 150, 4, 7 + Math.sin(g.t * 12) * 1.5); }
+  else if(th === 'xmas'){ const cx = x + 60;
+    c.fillStyle = '#6b4226'; c.fillRect(cx - 9, base - 22, 18, 22);
+    for(let k = 0; k < 4; k++){ const ty = base - 20 - k * 36, tw = 66 - k * 13; c.fillStyle = '#2f8f5b'; c.beginPath(); c.moveTo(cx - tw, ty); c.lineTo(cx, ty - 62); c.lineTo(cx + tw, ty); c.fill(); }
+    const cols = ['#ffc83d', '#e2365b', '#6aa7ff', '#fff'];
+    for(let k = 0; k < 14; k++){ c.globalAlpha = .55 + .45 * Math.sin(g.t * 4 + k * 1.9); c.fillStyle = cols[k % 4]; ell(c, cx - 44 + (k * 37) % 88 * (1 - (k % 5) * .12), base - 34 - k * 9, 4, 4); }
+    c.globalAlpha = 1; c.fillStyle = '#ffc83d'; c.save(); c.translate(cx, base - 186); c.rotate(Math.sin(g.t * 2) * .08); c.beginPath();
+    for(let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 6 : 14; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.fill(); c.restore();
+    c.fillStyle = '#e2365b'; rr(c, cx - 70, base - 22, 30, 22, 4); c.fillStyle = '#6aa7ff'; rr(c, cx + 40, base - 26, 28, 26, 4); c.fillStyle = '#ffc83d'; c.fillRect(cx - 57, base - 22, 4, 22); c.fillRect(cx + 52, base - 26, 4, 26); }
   else if(th === 'forest'){ c.fillStyle = '#6b4226'; c.save(); c.translate(x + 70, base - 8); for(const a of [-.4, .4]){ c.save(); c.rotate(a); c.fillRect(-36, -5, 72, 10); c.restore(); } c.restore();
     for(let i = 0; i < 3; i++){ c.fillStyle = ['#ff6a2b', '#ffc83d', '#fff3b0'][i]; ell(c, x + 70, base - 26 - i * 6 + Math.sin(g.t * 10 + i) * 2, 20 - i * 6, 26 - i * 6); } }
   else { const dw = 110, dh = 150; c.fillStyle = th === 'office' ? '#2f8f5b' : th === 'rooftop' ? '#e2365b' : '#ff6a2b'; rr(c, x, base - dh, dw, dh, 12);
@@ -577,7 +649,7 @@ function drawGoal(c, map, g){
   c.fillStyle = '#ffc83d'; c.beginPath(); c.moveTo(x - 25, base - 200); c.lineTo(x + 30 + Math.sin(g.t * 6) * 4, base - 186); c.lineTo(x - 25, base - 172); c.fill();
   c.fillStyle = '#fff7ea'; rr(c, x - 16, base - dhLabel(th), 150, 40, 10); c.fillStyle = '#211a13'; c.font = '26px Jua, sans-serif'; c.textAlign = 'center'; c.fillText(label, x + 59, base - dhLabel(th) + 29);
 }
-const dhLabel = th => th === 'cafe' ? 200 : th === 'forest' ? 120 : 198;
+const dhLabel = th => th === 'cafe' ? 200 : th === 'forest' ? 120 : th === 'xmas' ? 250 : 198;
 
 function drawSign(c, map, sg){
   const [x, text] = sg, base = topAt(map, x + 10);
@@ -614,27 +686,45 @@ function drawHat(c, hat){
     c.beginPath(); c.moveTo(4, -36); c.lineTo(14, -44); c.lineTo(14, -29); c.closePath(); c.fill(); c.fillStyle = '#d93a6a'; ell(c, 4, -36, 3.5, 3.5); }
   else if(hat === 'antler'){ c.strokeStyle = '#8a5a33'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath();
     c.moveTo(-6, -33); c.lineTo(-10, -49); c.moveTo(-8, -42); c.lineTo(-15, -46); c.moveTo(8, -34); c.lineTo(12, -50); c.moveTo(10, -43); c.lineTo(17, -47); c.stroke();
-    c.fillStyle = '#e2365b'; ell(c, 17, -16, 3.2, 3.2); }
+    c.fillStyle = '#e2365b'; ell(c, 4, -15.4, 3, 3); c.fillStyle = '#fff'; ell(c, 3, -16.4, 1, 1); }
 }
 
+// 머리가 큰 2등신 고양이. 원점은 발밑 가운데, 오른쪽을 본다. 모자는 머리 꼭대기(y≈-32) 기준으로 그린다.
 function drawCat(c, x, y, lvl, run, alpha, airborne, look){
   const {fur: f, hat} = lookStyle(look || 0);
+  const loud = lvl > 60, mo = Math.min(1, lvl / 90);
   c.save(); c.globalAlpha = alpha; c.translate(x + 17, y + 34);
-  const bob = airborne ? 0 : Math.abs(Math.sin(run)) * -2;
-  c.translate(0, bob);
-  c.strokeStyle = f.dark; c.lineWidth = 6; c.lineCap = 'round';
-  c.beginPath(); c.moveTo(-13, -12); c.quadraticCurveTo(-27, -18 + Math.sin(run * 1.3) * 4, -22, -33); c.stroke();
-  const l = airborne ? 3 : Math.sin(run) * 4;
-  c.fillStyle = f.dark; rr(c, -11 + l, -7, 8, 7, 3); rr(c, 4 - l, -7, 8, 7, 3);
-  c.fillStyle = f.body; ell(c, 0, -17, 17, 15);
-  c.beginPath(); c.moveTo(-12, -26); c.lineTo(-8, -39); c.lineTo(-1, -29); c.fill(); c.beginPath(); c.moveTo(4, -30); c.lineTo(11, -39); c.lineTo(14, -25); c.fill();
-  c.strokeStyle = f.dark; c.lineWidth = 1.5; c.beginPath(); c.ellipse(0, -17, 17, 15, 0, 0, Math.PI * 2); c.stroke();
-  c.fillStyle = f.belly; ell(c, 5, -12, 9, 8);
+  c.translate(0, airborne ? 0 : Math.abs(Math.sin(run)) * -2);
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  // 꼬리
+  c.strokeStyle = f.dark; c.lineWidth = 7; c.beginPath(); c.moveTo(-9, -6); c.quadraticCurveTo(-24, -6 + Math.sin(run * 1.3) * 3, -20, -22); c.stroke();
+  c.strokeStyle = f.body; c.lineWidth = 4; c.beginPath(); c.moveTo(-9, -6); c.quadraticCurveTo(-24, -6 + Math.sin(run * 1.3) * 3, -20, -22); c.stroke();
+  // 몸·발
+  const l = airborne ? 2 : Math.sin(run) * 3;
+  c.fillStyle = f.dark; ell(c, -6 + l, -2.5, 4.5, 3.2); ell(c, 7 - l, -2.5, 4.5, 3.2);
+  c.fillStyle = f.body; ell(c, 0, -8, 11, 7.5); c.fillStyle = f.belly; ell(c, 3, -7, 6, 4.5);
+  // 귀
+  const ear = (bx, tx, ex) => { c.fillStyle = f.body; c.beginPath(); c.moveTo(bx, -27); c.quadraticCurveTo(tx - 2, -39, tx, -40); c.quadraticCurveTo(tx + 2, -39, ex, -29); c.fill();
+    c.fillStyle = '#ffb3c6'; c.beginPath(); c.moveTo(bx + 3, -28); c.lineTo(tx, -36); c.lineTo(ex - 3, -29.5); c.fill(); };
+  ear(-13, -9, -2); ear(5, 12, 17);
+  // 머리
+  c.fillStyle = f.body; ell(c, 2, -19, 16, 13.5);
+  c.strokeStyle = f.dark; c.lineWidth = 1.4; c.beginPath(); c.ellipse(2, -19, 16, 13.5, 0, 0, Math.PI * 2); c.stroke();
+  c.fillStyle = f.belly; ell(c, 5, -13.5, 9, 5.5);
+  // 볼터치
+  c.fillStyle = '#ff8fab'; c.globalAlpha = alpha * .55; ell(c, -6, -14, 3.6, 2.2); ell(c, 15, -14, 3.6, 2.2); c.globalAlpha = alpha;
+  // 눈: 평소엔 반짝이는 동그란 눈, 크게 외치면 질끈 감은 > < 눈
+  if(loud){ c.strokeStyle = f.eye; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-3.5, -22.5); c.lineTo(-0.5, -20); c.lineTo(-3.5, -17.5); c.moveTo(11.5, -22.5); c.lineTo(8.5, -20); c.lineTo(11.5, -17.5); c.stroke(); }
+  else { c.fillStyle = f.eye; ell(c, -1.5, -20, 2.8, 3.4); ell(c, 9.5, -20, 2.8, 3.4);
+    c.fillStyle = '#fff'; ell(c, -0.6, -21.4, 1.1, 1.1); ell(c, 10.4, -21.4, 1.1, 1.1); }
+  // 코·입: 조용할 땐 ω, 소리 내면 입이 커진다
+  c.fillStyle = '#ff7f9c'; c.beginPath(); c.moveTo(2.6, -16.2); c.lineTo(5.4, -16.2); c.lineTo(4, -14.6); c.fill();
+  if(lvl > 15){ c.fillStyle = '#7a1f2b'; ell(c, 4, -11.5, 1.8 + 2.6 * mo, .8 + 3.6 * mo); c.fillStyle = '#ff7f9c'; ell(c, 4, -11.5 + 2 * mo, 1 + 1.6 * mo, .4 + 1.2 * mo); }
+  else { c.strokeStyle = '#7a1f2b'; c.lineWidth = 1.2; c.beginPath(); c.arc(2.6, -13.6, 1.4, 0, Math.PI); c.arc(5.4, -13.6, 1.4, 0, Math.PI); c.stroke(); }
+  // 수염
+  c.strokeStyle = f.dark; c.lineWidth = 1; c.globalAlpha = alpha * .6; c.beginPath();
+  c.moveTo(-9, -15); c.lineTo(-15, -16); c.moveTo(-9, -13); c.lineTo(-15, -12); c.moveTo(17, -15); c.lineTo(22, -16); c.moveTo(17, -13); c.lineTo(22, -12); c.stroke(); c.globalAlpha = alpha;
   drawHat(c, hat);
-  c.fillStyle = f.eye; ell(c, 9, -19, 2.4, lvl > 60 ? 1.2 : 2.6);
-  const mo = Math.min(1, lvl / 90);
-  c.fillStyle = '#7a1f2b'; ell(c, 14, -11, 2 + 2.5 * mo, 1 + 5 * mo);
-  c.fillStyle = '#ff9eb0'; ell(c, 4, -12, 3, 2);
   c.restore();
 }
 
@@ -841,7 +931,10 @@ function render(g){
   for(const q of g.parts){ c.globalAlpha = Math.min(1, q.life * 2); c.fillStyle = q.c; c.fillRect(q.x, q.y, q.s, q.s); }
   c.globalAlpha = 1;
   if(g.state === 'run' && g.deadT <= 0 && lvl >= store.settings.jump){
-    c.fillStyle = '#fff'; c.font = '22px Jua, sans-serif'; c.textAlign = 'center'; c.fillText(lvl > 85 ? '으아아아!' : '야아!', p.x + 18, p.y - 26);
+    const shout = lvl > 85 ? '으아아아!' : '야아!', dark = th === 'rooftop';
+    c.font = '24px Jua, sans-serif'; c.textAlign = 'center'; c.lineJoin = 'round';
+    c.lineWidth = 5; c.strokeStyle = dark ? '#0d2638' : '#ffffff'; c.strokeText(shout, p.x + 18, p.y - 30);
+    c.fillStyle = dark ? '#ffffff' : '#211a13'; c.fillText(shout, p.x + 18, p.y - 30);
   }
   c.restore();
   // 전경
@@ -850,7 +943,7 @@ function render(g){
     c.fillStyle = th === 'forest' ? '#8fd7ff' : '#f3e0c8';
     c.beginPath(); c.moveTo(0, 498); for(let x = 0; x <= W; x += 12) c.lineTo(x, 494 + Math.sin((x + cam) / 30 + g.t * 3) * 4); c.lineTo(W, 504); c.lineTo(0, 504); c.fill();
   }
-  if(th === 'rooftop'){ const d = decorFor(map); c.fillStyle = '#fff';
+  if(th === 'rooftop' || th === 'xmas'){ const d = decorFor(map); c.fillStyle = '#fff';
     for(const f of d.flakes){ const x = ((f.x - cam * .9 + g.t * f.vx) % (W + 20) + W + 20) % (W + 20) - 10, y = (f.y + g.t * f.vy) % H; c.globalAlpha = .85; c.fillRect(x, y, f.s, f.s); } c.globalAlpha = 1; }
   if(g.state === 'ready' || g.state === 'count'){
     // 대기 중에도 소리 반응은 보여 준다
@@ -1040,8 +1133,8 @@ function drawThumb(cvs, map){
   const r = cvs.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
   cvs.width = Math.max(1, r.width * dpr); cvs.height = Math.max(1, r.height * dpr);
   const c = cvs.getContext('2d'), sx = cvs.width / map.length, sy = cvs.height / 300;
-  const bg = {test: '#fbf6ea', rooftop: '#1b4559', office: '#efe7da', forest: '#bfe9ff', cafe: '#ffe4d4'}[map.theme];
-  const fg = {test: '#ff6a2b', rooftop: '#f4fbff', office: '#5d6b85', forest: '#4daa3d', cafe: '#b87a4b'}[map.theme];
+  const bg = {test: '#fbf6ea', rooftop: '#1b4559', office: '#efe7da', forest: '#bfe9ff', cafe: '#ffe4d4', xmas: '#a9d2ee'}[map.theme];
+  const fg = {test: '#ff6a2b', rooftop: '#f4fbff', office: '#5d6b85', forest: '#4daa3d', cafe: '#b87a4b', xmas: '#ffffff'}[map.theme];
   c.fillStyle = bg; c.fillRect(0, 0, cvs.width, cvs.height);
   c.save(); c.scale(sx, sy); c.translate(0, -260);
   if(map.theme === 'forest' || map.theme === 'cafe'){ c.fillStyle = map.theme === 'forest' ? '#3aa0d8' : '#c9946a'; c.fillRect(0, 492, map.length, 80); }
