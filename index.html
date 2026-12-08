@@ -472,6 +472,11 @@ const BG = {
       for(let k = 0; k < 6; k++){ c.globalAlpha = .55 + .45 * Math.sin(t * 4 + i * 1.7 + k * 2.1); c.fillStyle = bulbs[(i + k) % 4]; ell(c, x - 26 + (hash(i, k) % 52), by - 24 - (hash(k, i) % (th - 50)), 3, 3); }
       c.globalAlpha = 1; c.fillStyle = '#ffc83d'; ell(c, x, by - 14 - th / 2.2 - 4, 6, 6);
     }
+    // 배경은 옅게 눌러 게임 땅·장애물과 구별되게 하고, 땅 높이 아래는 어둡게 깔아 틈(구멍)이 보이게 한다
+    c.fillStyle = 'rgba(234, 245, 253, .45)'; c.fillRect(0, 0, W, H);
+    const pit = c.createLinearGradient(0, 476, 0, H); pit.addColorStop(0, '#41607f'); pit.addColorStop(1, '#16263a');
+    c.fillStyle = pit; c.fillRect(0, 476, W, H - 476);
+    c.fillStyle = '#7fa6c9'; c.fillRect(0, 476, W, 3);
     // 위에 걸린 전구 줄
     const lx = cam * .9, i0 = Math.floor(lx / 48);
     c.strokeStyle = '#3c5a46'; c.lineWidth = 2; c.beginPath();
@@ -553,7 +558,7 @@ const SOLID = {
     }
     if(s.k === 'snowman'){ const cx = s.x + s.w / 2;
       c.fillStyle = '#fff'; ell(c, cx, s.y + 56, 30, 25); ell(c, cx, s.y + 22, 20, 18);
-      c.strokeStyle = '#b9cfe0'; c.lineWidth = 2; c.beginPath(); c.ellipse(cx, s.y + 56, 30, 25, 0, 0, 7); c.stroke(); c.beginPath(); c.ellipse(cx, s.y + 22, 20, 18, 0, 0, 7); c.stroke();
+      c.strokeStyle = '#6f8fab'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(cx, s.y + 56, 30, 25, 0, 0, 7); c.stroke(); c.beginPath(); c.ellipse(cx, s.y + 22, 20, 18, 0, 0, 7); c.stroke();
       c.fillStyle = '#211a13'; ell(c, cx - 6, s.y + 18, 2.6, 2.8); ell(c, cx + 7, s.y + 18, 2.6, 2.8); ell(c, cx, s.y + 50, 2.5, 2.5); ell(c, cx, s.y + 62, 2.5, 2.5);
       c.fillStyle = '#ff8a3d'; c.beginPath(); c.moveTo(cx, s.y + 23); c.lineTo(cx + 15, s.y + 26); c.lineTo(cx, s.y + 28); c.fill();
       c.fillStyle = '#e2365b'; rr(c, cx - 18, s.y + 34, 36, 8, 4); c.fillRect(cx + 6, s.y + 38, 8, 16);
@@ -567,10 +572,12 @@ const SOLID = {
       snowCap(c, s.x - 6, s.y - 2, s.w + 12);
       return;
     }
-    c.fillStyle = '#dbe8f2'; c.fillRect(s.x, s.y, s.w, s.h);
-    c.fillStyle = '#c7d9e7'; c.fillRect(s.x + s.w - 14, s.y, 14, s.h);
-    c.fillStyle = '#c3d6e5'; for(let xx = s.x + 30; xx < s.x + s.w - 30; xx += 90) ell(c, xx + (hash(xx, s.y) % 30), s.y + 60 + hash(s.y, xx) % 60, 16, 5);
-    c.fillStyle = '#fff'; rr(c, s.x - 4, s.y - 4, s.w + 8, 20, 10);
+    c.fillStyle = '#9db9d1'; c.fillRect(s.x, s.y, s.w, s.h);
+    c.fillStyle = '#86a5c0'; c.fillRect(s.x + s.w - 16, s.y, 16, s.h);
+    c.fillStyle = '#b4cbde'; for(let xx = s.x + 30; xx < s.x + s.w - 30; xx += 90) ell(c, xx + (hash(xx, s.y) % 30), s.y + 60 + hash(s.y, xx) % 60, 18, 6);
+    c.strokeStyle = '#4d6e8c'; c.lineWidth = 4; c.beginPath(); c.moveTo(s.x, H + 10); c.lineTo(s.x, s.y + 8); c.moveTo(s.x + s.w, s.y + 8); c.lineTo(s.x + s.w, H + 10); c.stroke();
+    c.fillStyle = '#6f8fab'; rr(c, s.x - 5, s.y + 6, s.w + 10, 14, 7);
+    c.fillStyle = '#fff'; rr(c, s.x - 5, s.y - 5, s.w + 10, 18, 9);
   },
   forest(c, s){
     if(s.k === 'stump'){ c.fillStyle = '#8a5a33'; c.fillRect(s.x + 6, s.y, s.w - 12, s.h); c.fillStyle = '#74492a'; c.fillRect(s.x + s.w - 26, s.y, 14, s.h); c.fillStyle = '#d9a86c'; ell(c, s.x + s.w / 2, s.y + 2, s.w / 2 - 6, 9); c.strokeStyle = '#a8763f'; c.lineWidth = 2; c.beginPath(); c.ellipse(s.x + s.w / 2, s.y + 2, s.w / 4, 4, 0, 0, 7); c.stroke(); return; }
