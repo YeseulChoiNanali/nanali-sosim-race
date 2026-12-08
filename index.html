@@ -663,7 +663,7 @@ function drawSign(c, map, sg){
 const FURS = [
   {body: '#ff8a3d', dark: '#e86a24', belly: '#ffe6c9', eye: '#211a13'},  // 치즈
   {body: '#9aa3ad', dark: '#76808c', belly: '#eef1f4', eye: '#211a13'},  // 회색
-  {body: '#3a3640', dark: '#24212a', belly: '#6d6777', eye: '#ffd84a'},  // 검정
+  {body: '#3a3640', dark: '#24212a', belly: '#6d6777', eye: '#211a13', sclera: '#fff7e0'},  // 검정 — 어두운 털에서도 눈이 보이게 밝은 테두리
   {body: '#f6f2ec', dark: '#c9bfb0', belly: '#ffffff', eye: '#211a13'},  // 흰색
   {body: '#a7754a', dark: '#7f532d', belly: '#f0dcc0', eye: '#211a13'},  // 갈색
   {body: '#f2a7c0', dark: '#d47d9c', belly: '#ffe7ef', eye: '#211a13'},  // 분홍
@@ -714,7 +714,8 @@ function drawCat(c, x, y, lvl, run, alpha, airborne, look){
   // 볼터치
   c.fillStyle = '#ff8fab'; c.globalAlpha = alpha * .55; ell(c, -6, -14, 3.6, 2.2); ell(c, 15, -14, 3.6, 2.2); c.globalAlpha = alpha;
   // 눈: 평소엔 반짝이는 동그란 눈, 크게 외치면 질끈 감은 > < 눈
-  if(loud){ c.strokeStyle = f.eye; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-3.5, -22.5); c.lineTo(-0.5, -20); c.lineTo(-3.5, -17.5); c.moveTo(11.5, -22.5); c.lineTo(8.5, -20); c.lineTo(11.5, -17.5); c.stroke(); }
+  if(f.sclera && loud === false){ c.fillStyle = f.sclera; ell(c, -1.5, -20, 3.9, 4.5); ell(c, 9.5, -20, 3.9, 4.5); }
+  if(loud){ c.strokeStyle = f.sclera || f.eye; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-3.5, -22.5); c.lineTo(-0.5, -20); c.lineTo(-3.5, -17.5); c.moveTo(11.5, -22.5); c.lineTo(8.5, -20); c.lineTo(11.5, -17.5); c.stroke(); }
   else { c.fillStyle = f.eye; ell(c, -1.5, -20, 2.8, 3.4); ell(c, 9.5, -20, 2.8, 3.4);
     c.fillStyle = '#fff'; ell(c, -0.6, -21.4, 1.1, 1.1); ell(c, 10.4, -21.4, 1.1, 1.1); }
   // 코·입: 조용할 땐 ω, 소리 내면 입이 커진다
