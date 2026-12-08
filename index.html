@@ -84,6 +84,12 @@ header.top h1 small{font-size:.42em;color:var(--gold);margin-left:8px;vertical-a
 .wclose{width:40px;height:40px;padding:0;border-radius:12px;background:#fff3;color:#fff;font-size:20px;flex:none}
 .wclose:hover{background:#fff5}
 .wfoot{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:sticky;bottom:-18px;margin:10px -18px -18px;padding:12px 18px 18px;background:var(--cream);border-radius:0 0 18px 18px}
+#btnMic{flex:1 1 100%;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:26px;padding:14px 18px;border-radius:16px;animation:micPulse 1.4s ease-in-out infinite}
+#btnMic small{font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:700;opacity:.9}
+#btnMic.on{flex:0 0 auto;flex-direction:row;font-size:18px;padding:10px 16px;background:#d9f1e6;color:#1f6b4c;box-shadow:0 3px 0 #9fd3bb;animation:none}
+@keyframes micPulse{0%,100%{box-shadow:0 4px 0 var(--tang2),0 0 0 0 #ff6a2b99}60%{box-shadow:0 4px 0 var(--tang2),0 0 0 12px #ff6a2b00}}
+.mopt.needs span::after{content:"";display:inline-block;width:9px;height:9px;margin-left:4px;vertical-align:top;border-radius:50%;background:var(--berry);box-shadow:0 0 0 3px #e2365b44}
+.mopt.needs b{color:var(--berry)}
 .wfoot button{font-size:19px;padding:14px 26px}
 .wfoot button.primary{min-width:180px}
 #maplist{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -91,7 +97,7 @@ header.top h1 small{font-size:.42em;color:var(--gold);margin-left:8px;vertical-a
 @keyframes pop{from{transform:scale(.88);opacity:0}}
 @media(max-height:560px){.title{gap:2px;padding:8px}.tsub{display:none}.tmic{display:none}.tstatus{display:none}.menu{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);width:min(100%,760px);margin-top:6px}.mmain{grid-column:1/-1}.mbtn{padding:8px 12px;font-size:18px}.mbtn.primary{font-size:22px}.mopt{padding:5px 8px}.mopt span{font-size:16px}.mcard canvas{height:44px}.mcard p{display:none}.win .box{max-height:calc(100dvh - 16px)}.win{padding:8px}}
 @media(min-width:1500px) and (min-height:860px){.win .box{zoom:1.25}.mcbar button{font-size:18px;padding:10px 18px}.mcbar .lbl{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.logo span{animation:none}.win,.win .box{animation:none}}
+@media(prefers-reduced-motion:reduce){#btnMic{animation:none}.logo span{animation:none}.win,.win .box{animation:none}}
 .panel{background:var(--cream);color:var(--ink);border-radius:22px;padding:18px}
 .panel h2{margin:0 0 12px;font-size:26px;display:flex;align-items:baseline;gap:8px}
 .panel h2 small{font-family:"Noto Sans KR";font-size:13px;color:var(--mute);font-weight:400}
@@ -225,7 +231,7 @@ tr:last-child td{border-bottom:0}
    <div class="mrow mopts">
     <button id="btnOpenPlayers" type="button" class="mopt"><span>참가자</span><b id="menuPcount">0명</b></button>
     <button id="btnPractice" type="button" class="mopt"><span>튜토리얼</span><b>처음이라면</b></button>
-    <button id="btnOpenMic" type="button" class="mopt"><span>설정</span><b id="menuMic">준비 전</b></button>
+    <button id="btnOpenMic" type="button" class="mopt needs"><span>설정</span><b id="menuMic">준비 전</b></button>
    </div>
   </nav>
   <div class="tstatus" id="tourStatus">진행 중인 대회 없음</div>
@@ -261,7 +267,7 @@ tr:last-child td{border-bottom:0}
   <div class="box panel" id="pMic">
    <div class="whead"><h2 class="disp" id="wtMic">설정</h2><button type="button" class="wclose" data-close aria-label="닫기">✕</button></div>
    <div class="row">
-    <button id="btnMic" class="primary" type="button">🎤 마이크 켜기</button>
+    <button id="btnMic" class="primary" type="button">🎤 마이크 켜기 <small>가장 먼저 눌러 주세요</small></button>
     <select id="micSel" aria-label="마이크 장치" hidden></select>
    </div>
    <div class="meter" id="setupMeter"><i></i><em data-l="걷기"></em><em data-l="점프"></em></div>
@@ -849,7 +855,7 @@ async function startMic(deviceId){
     mic.an = mic.ctx.createAnalyser(); mic.an.fftSize = 1024; mic.buf = new Float32Array(mic.an.fftSize);
     src.connect(mic.an);
     mic.on = true;
-    $('#btnMic').textContent = '🎤 마이크 켜짐 ✓'; $('#btnMic').classList.remove('primary');
+    $('#btnMic').textContent = '🎤 마이크 켜짐 ✓'; $('#btnMic').classList.remove('primary'); $('#btnMic').classList.add('on');
     await fillDevices();
     return true;
   }catch(e){
@@ -1433,7 +1439,7 @@ function loop(now){
   if(!$('#setup').hidden){
     $('#setupMeter i').style.width = lvl + '%'; $('#lvlNum').textContent = Math.round(lvl);
     $('#titleLvl').style.width = lvl + '%';
-    const micTxt = mic.on ? '준비 완료' : '준비 전'; if($('#menuMic').textContent !== micTxt) $('#menuMic').textContent = micTxt;
+    const micTxt = mic.on ? '준비 완료' : '준비 전'; if($('#menuMic').textContent !== micTxt){ $('#menuMic').textContent = micTxt; $('#btnOpenMic').classList.toggle('needs', mic.on === false); }
     drawTitle(dt, lvl);
   }
   if(game && !$('#play').hidden){
